@@ -4,7 +4,7 @@ class Person:
         self.name = name
         self.phone = phone
      def __str__ (self) :
-          return f"{self.person_id}-{self.name}-{self.phone}"
+        return f"{self.person_id}-{self.name}-{self.phone}"
     
 
 class Doctor(Person):
