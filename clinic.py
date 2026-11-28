@@ -3,7 +3,7 @@ class Person:
         self.person_id = person_id
         self.name = name
         self.phone = phone
-    def __str__ (self) :
+     def __str__ (self) :
         return f"{self.person_id}-{self.name}-{self.phone}"
     
     
