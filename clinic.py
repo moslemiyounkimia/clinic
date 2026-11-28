@@ -6,9 +6,8 @@ class Person:
      def __str__ (self) :
           return f"{self.person_id}-{self.name}-{self.phone}"
     
-    
-class Doctor:
-    class Doctor(Person):
+
+class Doctor(Person):
 
     def __init__(self,person_id,name,phone,start_hour=9,end_hour=13):
         super().__init__(person_id,name,phone)
@@ -26,10 +25,10 @@ class Doctor:
             slots.append(f"{hour:02d}:30")
 
         return slots
-class GeneralDoctor:
+class GeneralDoctor(Doctor):
      def visit_fee(self):
             return 20
-class Specialist:
+class Specialist(Doctor):
     def __init__(self,person_id,name,phone,specialty,start_hour=9,end_hour=13):
         super().__init__(person_id,name,phone,start_hour,end_hour)
         self.specialty = specialty
@@ -37,7 +36,7 @@ class Specialist:
         def visit_fee(self):
             return 50
 
-class Patient:
+class Patient(Doctor):
     pass 
 class Appointment:
     pass
