@@ -34,9 +34,9 @@ class Specialist(Doctor):
         self.specialty = specialty
 
         def visit_fee(self):
-            return 50
+             return 50
 
-class Patient(Doctor):
+class Patient(Person):
     pass 
 class Appointment:
     pass
