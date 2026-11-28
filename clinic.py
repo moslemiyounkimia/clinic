@@ -1,10 +1,11 @@
 class Person:
-    def __init__(self,person_id,name,phone): 
+     def __init__(self,person_id,name,phone): 
         self.person_id = person_id
         self.name = name
         self.phone = phone
     def __str__ (self) :
         return f"{self.person_id}-{self.name}-{self.phone}"
+    
     
 class Doctor:
     class Doctor(Person):
