@@ -1,3 +1,14 @@
+# pip install rich
+from rich.console import Console
+from rich.table import Table
+from rich.panel import Panel
+from rich import box
+from rich.prompt import Prompt, Confirm, IntPrompt, FloatPrompt
+from rich import print
+console = Console()
+
+
+
 class Person:
      def __init__(self,person_id,name,phone): 
         self.person_id = person_id
