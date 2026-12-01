@@ -21,12 +21,27 @@ def printWarning(messages):
 def printError():
     console.print("[bold red]Error:[/bold red] member not found.")
 
-
+#  تابع کمکی جدول صفحه 7
 def show_table(title, columns, rows):
     """columns = ["ID", "Title"], rows = [[1, "Python"], ...] (numbers are converted to str)"""
+    #اضافه کردن ستونها
     table = Table(title=title, box=box.ROUNDED, header_style="bold magenta")
     for column in columns:
         table.add_column(column)
+        #اضافه کردن سطر ها(یا ردیفها)
     for row in rows:
         table.add_row(*[str(cell) for cell in row]) # str() avoids a common rich error
         console.print(table)
+    Console.print(table)
+    #منو برنامه (از صفحه 4)
+def show_menu():
+    console.print("\n[bold yellow]---MENU---[/bold yellow]")
+    console.print("1) Add doctor ")                               #افزودن پزشک عمومی یا متخصص(نوع،ساعت کار،تخصص)
+    console.print("2) Register patient ")                          #ثبت بیمار با شناسه یکتا و تلفن
+    console.print("3) Show doctors ")                              #جدول پزشکان:شناسه ، نام،نوع،تخصص ، ساعت کار ،ویزیت
+    console.print("4) Book appointment ")                          #نوبت برای پزشک، بیمار ،تاریخ و ساعت ؛ فقط در بازه کاری و روی بازه آزاد
+    console.print("5) Cancel appointment ")                        # وآزاد شدن بازهcancelledلغو نوبت با شناسه؛وضعیت 
+    console.print("6) Doctor schedule ")                           #جدول برنامه یک پزشک در یک روز :هر بازه آزاد (سبز)یا رزرو (با نام بیمار)
+    console.print("7) Patient history ")                           #جدول نوبت های یک بیمار و جمع هزینه های ویزیت های انجام شده
+    console.print("8) Chart ")                                     #نمودار تعداد نوبت های هر پزشک
+    console.print("9) Exit ")                                      #ذخیره و خروج
