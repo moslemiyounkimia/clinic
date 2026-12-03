@@ -47,3 +47,7 @@ def show_menu():
     console.print("9) Exit ")                                      #ذخیره و خروج
  # تابع ورودی گرفتن از کاربر (از جزوه صفحه 7)
     # کاربر نمیتواند ورودی اشتباه واردکندprompt با تابع 
+def get_text(prompt_text):                                          # با کمک هوش مصنوعی
+    return Prompt.ask(prompt_text)
+def get_int(prompt_text):
+    return IntPrompt(prompt_text)
