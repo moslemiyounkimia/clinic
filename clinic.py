@@ -51,15 +51,7 @@ class Patient(Person):
     def __init__(self, person_id, name, phone):
         super().__init__(person_id, name, phone)
         self.history=[]
-         class Appointment:
-    def init(self, appt_id, doctor_id, patient_id, date, time, fee):
-        self.appt_id = appt_id
-        self.doctor_id = doctor_id
-        self.patient_id = patient_id
-        self.date = date
-        self.time = time
-        self.fee = fee
-        self.status = "active"
+
 class Appointment:
     def init(self, appt_id, doctor_id, patient_id, date, time, fee):
         self.appt_id = appt_id
