@@ -48,12 +48,87 @@ class Specialist(Doctor):
              return 50
 
 class Patient(Person):
-    pass 
+    def __init__(self, person_id, name, phone):
+        super().__init__(person_id, name, phone)
+        self.history=[]
+        
 class Appointment:
     pass
 class Clinic:
     pass
 
+
+
+# ui&rich  بخش 
+console = Console()
+def showbanner():
+    console.print(Panel.fit("[bold cyan]CLINIC[/bold cyan]\n[dim]Final Project - Grop -B- [/dim]",
+    border_style="cyan", box=box.DOUBLE, padding=(1, 6)))
+def printSuccess(messages):
+    console.print(f"[bold green]Success:[/bold green] book added.")
+def printWarning(messages):
+    console.print("[yellow]Warning:[/yellow] only 1 copy left.")
+def printError():
+    console.print("[bold red]Error:[/bold red] member not found.")
+def show_table(title, columns, rows):
+    """columns = ["ID", "Title"], rows = [[1, "Python"], ...] (numbers are converted to str)"""
+    #اضافه کردن ستونها
+    table = Table(title=title, box=box.ROUNDED, header_style="bold magenta")
+    for column in columns:
+        table.add_column(column)
+        #اضافه کردن سطر ها(یا ردیفها)
+    for row in rows:
+        table.add_row(*[str(cell) for cell in row]) # str() avoids a common rich error
+        console.print(table)
+    Console.print(table)
+    #بخش اصلی برنامه و منوها
+
 def main () :
-    pass
-main()
+    my_Clinic =Clinic
+    showbanner()
+    #  بابت اضافه کردن مقدار به آخر لیستappend استفاده از 
+    my_Clinic.doctors.append()
+
+
+    while True:
+        console.print("\n[bold yellow]---MENU---[/bold yellow]")
+        console.print("1) Add doctor ")                               #افزودن پزشک عمومی یا متخصص(نوع،ساعت کار،تخصص)
+        console.print("2) Register patient ")                          #ثبت بیمار با شناسه یکتا و تلفن
+        console.print("3) Show doctors ")                              #جدول پزشکان:شناسه ، نام،نوع،تخصص ، ساعت کار ،ویزیت
+        console.print("4) Book appointment ")                          #نوبت برای پزشک، بیمار ،تاریخ و ساعت ؛ فقط در بازه کاری و روی بازه آزاد
+        console.print("5) Cancel appointment ")                        # وآزاد شدن بازهcancelledلغو نوبت با شناسه؛وضعیت 
+        console.print("6) Doctor schedule ")                           #جدول برنامه یک پزشک در یک روز :هر بازه آزاد (سبز)یا رزرو (با نام بیمار)
+        console.print("7) Patient history ")                           #جدول نوبت های یک بیمار و جمع هزینه های ویزیت های انجام شده
+        console.print("8) Chart ")                                     #نمودار تعداد نوبت های هر پزشک
+        console.print("9) Exit ")  
+
+        choice =Prompt.ask ("select an option" , choices=["1" ,"2" ,"3","4","5","6","7","8","9"])                      #  از صفحه 7 و 3 جزوه (حالت دستیار داره)prompt
+        if choice == "1":
+            doc_type = Prompt.ask("General (G) or Specialist (S)?").upper()                                     # نوشته شده استAIاین قسمت با کمک هوش مصنوعی 
+            name = Prompt.ask("Enter Name")
+            phone = Prompt.ask("Enter Phone")
+        if doc_type == "G":
+            doc = GeneralDoctor(f"D-{len(my_Clinic.doctors)+1}", name, phone, 9, 13)
+            my_Clinic.doctors.append(doc)
+            printSuccess(f"General Doctor {name} added!")
+        elif doc_type == "S":
+            spec = Prompt.ask("Enter Specialty")
+            doc = Specialist(f"D-{len(my_Clinic.doctors)+1}", name, phone, 9, 13, spec)
+            my_Clinic.doctors.append(doc)
+            printSuccess(f"Specialist {name} added!")
+
+        elif choice == "2":
+            name = Prompt.ask("Enter Name")
+            phone = Prompt.ask("Enter Phone")
+            pat = Patient(f"P-{len(my_Clinic.patients)+1}", name, phone)
+            my_Clinic.patients.append(pat)
+            printSuccess(f"Patient {name} registered!")
+                         
+        elif choice == "3":
+            rows = []
+            for doc in my_Clinic.doctors:
+                specialty = getattr(doc, 'specialty', '-')
+                rows.append([doc.person_id, doc.name, type(doc).__name__, specialty, f"{doc.start_hour}-{doc.end_hour}", doc.visit_fee()])
+            show_table("Doctors List", ["ID", "Name", "Type", "Specialty", "Hours", "Fee"], rows)
+
+    main()
