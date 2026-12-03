@@ -51,11 +51,76 @@ class Patient(Person):
     def __init__(self, person_id, name, phone):
         super().__init__(person_id, name, phone)
         self.history=[]
-        
+         class Appointment:
+    def init(self, appt_id, doctor_id, patient_id, date, time, fee):
+        self.appt_id = appt_id
+        self.doctor_id = doctor_id
+        self.patient_id = patient_id
+        self.date = date
+        self.time = time
+        self.fee = fee
+        self.status = "active"
 class Appointment:
-    pass
+    def init(self, appt_id, doctor_id, patient_id, date, time, fee):
+        self.appt_id = appt_id
+        self.doctor_id = doctor_id
+        self.patient_id = patient_id
+        self.date = date
+        self.time = time
+        self.fee = fee
+        self.status = "active"
+
 class Clinic:
-    pass
+    def init(self):
+        self.doctors = []
+        self.patients = []
+        self.appointments = []
+
+    def add_doctor(self, doctor):
+        self.doctors.append(doctor)
+
+    def add_patient(self, patient):
+        self.patients.append(patient)
+
+    def book(self, doctor_id, patient_id, date, time):
+        # پیدا کردن دکتر و بیمار
+        doctor = next((d for d in self.doctors if d.person_id == doctor_id), None)
+        patient = next((p for p in self.patients if p.person_id == patient_id), None)
+
+        if not doctor: return "پزشک پیدا نشد!"
+        if not patient: return "بیمار پیدا نشد!"
+
+        # چک کردن ساعت کاری
+        if time not in doctor.get_slots():
+            return "این ساعت خارج از ساعت کاری پزشک است!"
+
+        # چک کردن تداخل برای دکتر
+        for appt in self.appointments:
+            if appt.doctor_id == doctor_id and appt.date == date and appt.time == time and appt.status == "active":
+                return "این ساعت برای این پزشک رزرو شده است!"
+
+        # چک کردن تداخل برای بیمار
+        for appt in self.appointments:
+            if appt.patient_id == patient_id and appt.date == date and appt.time == time and appt.status == "active":
+                return "این بیمار در این ساعت نوبت دیگری دارد!"
+
+        # ثبت نوبت
+        new_id = f"A-{len(self.appointments) + 1}"
+        fee = doctor.visit_fee()
+        new_appt = Appointment(new_id, doctor_id, patient_id, date, time, fee)
+        
+        self.appointments.append(new_appt)
+        patient.history.append(new_appt)
+        return f"موفقیت! نوبت {new_id} ثبت شد. هزینه: {fee}"
+
+    def cancel(self, appt_id):
+        for appt in self.appointments:
+            if appt.appt_id == appt_id:
+                if appt.status == "cancelled":
+                    return "این نوبت قبلا لغو شده است!"
+                appt.status = "cancelled"
+                return f"نوبت {appt_id} با موفقیت لغو شد."
+        return "نوبت پیدا نشد!"
 
 
 
