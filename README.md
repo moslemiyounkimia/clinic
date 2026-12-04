@@ -27,3 +27,9 @@ The system fully implements Object-Oriented Programming (OOP) principles, includ
 2. Install the required libraries by running the following command in your terminal:
    `bash
    pip install -r requirements.txt
+
+
+   login credentials:
+
+   username:admin
+password:Py12345
