@@ -1,39 +1,29 @@
-# Clinic Appointments — Group B
+# Clinic Appointments System - Group B
 
-Python final project: a clinic appointment system for 30-minute slots,
-with doctors, patients, booking, cancellation, daily schedule and
-patient history.
+## 👥 Group Members & Roles
 
-## Group members and roles
+* خانم مسلمیون (Team Leader & UI)
+    * ساخت ریپازیتوری روی GitHub و دعوت اعضا.
+    * طراحی رابط کاربری با کتابخانه rich (بنر، جداول، پرسش‌ها و رنگ‌بندی).
+    * مدیریت حلقه اصلی برنامه (Menu Loop) در main.py.
+    * بازبینی، ادغام Pull Request ها و ثبت تگ نهایی v1.0.
 
-| Role | Name | GitHub |
-|------|------|--------|
-| Team leader (repo, menu loop, review & merge PRs, tag v1.0) | ... | @... |
-| Models (models.py: classes, inheritance, polymorphism, properties) | ... | @... |
-| Storage (storage.py, data/, error handling) | ... | @... |
-| UI (ui.py, rich banner, tables, prompts, colours) | ... | @... |
-| Charts & tests (charts.py, manual test scenarios) | ... | @... |
+* طاها غفاری مقدم (Models, Storage & Charts)
+    * طراحی کلاس‌ها و منطق شیءگرایی در models.py (وراثت، چندریختی، property).
+    * پیاده‌سازی سیستم ذخیره و بازیابی اطلاعات در storage.py و پوشه data/.
+    * رسم نمودار میله‌ای با matplotlib در charts.py.
+    * تست دستی سناریوهای خطا (تداخل نوبت، تاریخ غلط و...).
 
-## Features
+## 📝 Project Description
+A clinic appointment system built with Python. The application allows registering doctors (General and Specialist) and patients, booking 30-minute appointment slots, preventing time conflicts, cancelling appointments, viewing a doctor's daily schedule, and viewing a patient's history with total fees. 
 
-1. Add doctor (general or specialist, working hours, specialty)
-2. Register patient (unique ID + phone)
-3. Show doctors table (ID, Name, Type, Specialty, Hours, Fee)
-4. Book appointment (only inside working hours, only free slots)
-5. Cancel appointment (slot becomes free again)
-6. Doctor schedule for one day (Free / Booked + patient name)
-7. Patient history with the total of active visit fees
-8. Bar chart of active appointments per doctor
-9. Save and exit
+The system fully implements Object-Oriented Programming (OOP) principles, including:
+- Multi-level inheritance: Person ← Doctor ← GeneralDoctor / Specialist
+- Polymorphism: visit_fee() calculates different prices for General (20) and Specialist (50) doctors.
+- Encapsulation: Using @property for validation (e.g., ensuring fees are not negative).
 
-## Rules
-
-- Slots are 30 minutes, from start_hour to end_hour (default 9–13 → 8 slots).
-- A doctor has at most one active appointment per date + time.
-- A patient cannot have two active appointments at the same date + time
-  (even with two different doctors).
-- Cancelled appointments free the slot and are not counted in the total fee.
-- General visit = 20, specialist visit = 50, computed polymorphically
-  through Doctor.visit_fee().
-
-## Class diagram (text)
+## ⚙️ Installation & How to Run
+1. Make sure Python is installed on your system.
+2. Install the required libraries by running the following command in your terminal:
+   `bash
+   pip install -r requirements.txt
