@@ -10,47 +10,54 @@ console = Console()
 
 
 class Person:
-     def __init__(self,person_id,name,phone): 
+    def init(self, person_id, name, phone):
         self.person_id = person_id
         self.name = name
         self.phone = phone
-     def __str__ (self) :
-        return f"{self.person_id}-{self.name}-{self.phone}"
-    
 
 class Doctor(Person):
-
-    def __init__(self,person_id,name,phone,start_hour=9,end_hour=13):
-        super().__init__(person_id,name,phone)
-        self.start_hour = start_hour
+    def init(self, person_id, name, phone, start_hour=9, end_hour=13):
+        super().__init__(person_id, name, phone)
+        self.start_hour = start_hour  # اینجا از property استفاده میشه
         self.end_hour = end_hour
 
+    # کپسوله‌سازی (Property)
+    @property
+    def start_hour(self):
+        return self._start_hour
+
+    @start_hour.setter
+    def start_hour(self, value):
+        if value < 0 or value > 23:
+            raise ValueError("ساعت شروع باید بین 0 تا 23 باشد")
+        self._start_hour = value
+
     def visit_fee(self):
-        raise NotImplementedError("Each doctor type must define its visit fee")
+        return 0
 
-    def time_slots(self):
+    def get_slots(self):
         slots = []
-
         for hour in range(self.start_hour, self.end_hour):
             slots.append(f"{hour:02d}:00")
             slots.append(f"{hour:02d}:30")
-
         return slots
+
 class GeneralDoctor(Doctor):
-     def visit_fee(self):
-            return 20
+    def visit_fee(self):
+        return 20
+
 class Specialist(Doctor):
-    def __init__(self,person_id,name,phone,specialty,start_hour=9,end_hour=13):
-        super().__init__(person_id,name,phone,start_hour,end_hour)
+    def init(self, person_id, name, phone, specialty, start_hour=9, end_hour=13):
+        super().__init__(person_id, name, phone, start_hour, end_hour)
         self.specialty = specialty
 
-        def visit_fee(self):
-             return 50
+    def visit_fee(self):
+        return 50
 
 class Patient(Person):
-    def __init__(self, person_id, name, phone):
+    def init(self, person_id, name, phone):
         super().__init__(person_id, name, phone)
-        self.history=[]
+        self.history = [] # لیست کدهای نوبت بیمار
 
 class Appointment:
     def init(self, appt_id, doctor_id, patient_id, date, time, fee):
