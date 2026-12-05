@@ -18,7 +18,7 @@ class Doctor(Person):
     @start_hour.setter
     def start_hour(self, value):
         if value < 0 or value > 23:
-            raise ValueError("ساعت شروع باید بین 0 تا 23 باشد")
+            raise ValueError("Start hour must be between 0 and 23.")
         self._start_hour = value
 
     def visit_fee(self):
@@ -75,22 +75,22 @@ class Clinic:
         doctor = next((d for d in self.doctors if d.person_id == doctor_id), None)
         patient = next((p for p in self.patients if p.person_id == patient_id), None)
 
-        if not doctor: return "پزشک پیدا نشد!"
-        if not patient: return "بیمار پیدا نشد!"
+        if not doctor: return "Doctor not found!"
+        if not patient: return "Patient not found!"
 
         # چک کردن ساعت کاری
         if time not in doctor.get_slots():
-            return "این ساعت خارج از ساعت کاری پزشک است!"
+            return "This time is outside the doctor's working hours!"
 
         # چک کردن تداخل برای دکتر
         for appt in self.appointments:
             if appt.doctor_id == doctor_id and appt.date == date and appt.time == time and appt.status == "active":
-                return "این ساعت برای این پزشک رزرو شده است!"
+                return "This time slot is already booked for this doctor!"
 
         # چک کردن تداخل برای بیمار
         for appt in self.appointments:
             if appt.patient_id == patient_id and appt.date == date and appt.time == time and appt.status == "active":
-                return "این بیمار در این ساعت نوبت دیگری دارد!"
+                return "This patient already has another appointment at this time!"
 
         # ثبت نوبت
         new_id = f"A-{len(self.appointments) + 1}"
@@ -99,13 +99,13 @@ class Clinic:
         
         self.appointments.append(new_appt)
         patient.history.append(new_appt)
-        return f"موفقیت! نوبت {new_id} ثبت شد. هزینه: {fee}"
+        return f"Appointment{new_id} successfully booked . Fee: {fee}"
 
     def cancel(self, appt_id):
         for appt in self.appointments:
             if appt.appt_id == appt_id:
                 if appt.status == "cancelled":
-                    return "این نوبت قبلا لغو شده است!"
+                    return "This appointment has already been cancelled! "
                 appt.status = "cancelled"
-                return f"نوبت {appt_id} با موفقیت لغو شد."
-        return "نوبت پیدا نشد!"
+                return f"Appointment {appt_id} successfully cancelled. "
+        return "Appointment not found !"
