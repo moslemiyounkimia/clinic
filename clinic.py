@@ -7,22 +7,22 @@ from rich.panel import Panel
 from rich.table import Table
 import matplotlib.pyplot as plt
 
-class Person :
+class Person:
     def init(self, person_id, name, phone) :
         self.person_id = person_id
         self.name = name
         self.phone = phone
 
-class Doctor(Person) :
+class Doctor(Person):
     def init(self, person_id, name, phone, start_hour=9, end_hour=13) :
         super().__init__(person_id, name, phone)
         self.start_hour = start_hour
         self.end_hour = end_hour
 
-    def visit_fee(self) :
+    def visit_fee(self):
         return 0
 
-    def get_slots(self) :
+    def get_slots(self):
         slots = []
         current_time = datetime.datetime.strptime(f"{self.start_hour:02d}:00", "%H:%M")
         end_time = datetime.datetime.strptime(f"{self.end_hour:02d}:00", "%H:%M")
@@ -31,24 +31,24 @@ class Doctor(Person) :
             current_time += datetime.timedelta(minutes=30)
         return slots
 
-class GeneralDoctor(Doctor) :
+class GeneralDoctor(Doctor):
     def visit_fee(self):
         return 20
 
-class Specialist(Doctor) :
+class Specialist(Doctor):
     def init(self, person_id, name, phone, specialty, start_hour=9, end_hour=13):
         super().__init__(person_id, name, phone, start_hour, end_hour)
         self.specialty = specialty
 
-    def visit_fee(self) :
+    def visit_fee(self):
         return 50
 
-class Patient(Person) :
+class Patient(Person):
     def init(self, person_id, name, phone):
         super().__init__(person_id, name, phone)
         self.history = []
 
-class Appointment :
+class Appointment:
     def init(self, appt_id, doctor_id, patient_id, date, time, fee):
         self.appt_id = appt_id
         self.doctor_id = doctor_id
@@ -59,7 +59,7 @@ class Appointment :
         self.status = "active"
 
     @property
-    def fee(self) :
+    def fee(self):
         return self._fee
 
     @fee.setter
@@ -68,7 +68,7 @@ class Appointment :
             raise ValueError("Visit fee cannot be negative.")
         self._fee = value
 
-class Clinic :
+class Clinic:
     def init(self):
         self.doctors = []
         self.patients = []
