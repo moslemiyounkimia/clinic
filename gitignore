@@ -1,0 +1,7 @@
+pycache/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+appointments_chart.png
