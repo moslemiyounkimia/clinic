@@ -11,11 +11,19 @@ CHART_FILE = DATA_DIR / "appointments_chart.png"
 def appointments_chart(clinic, show=True):
     """Bar chart: number of active appointments per doctor."""
     data = clinic.active_appointments_per_doctor()
-    if not data:
-        raise ValueError("no doctors to plot - add a doctor first")
+    if not clinic.doctors:
+        print("No doctors have been registered yet - add a doctor first")
+        return None
 
-    names = [name for name, _ in data]
-    counts = [count for _, count in data]
+    names = [d.name for d in clinic.doctors]
+    counts =  [
+        sum(
+            1
+            for a in clinic.appointments
+            if a.doctor_id == d.person_id and a.status == "active"
+        )
+        for d in clinic.doctors
+    ]
 
     fig, ax = plt.subplots(figsize=(8, 4.5))
     bars = ax.bar(names, counts, color="#4C9BE8", edgecolor="#1F4E79")
