@@ -1,20 +1,21 @@
 import os
 import json
 import datetime
+from rich import box
 from rich.console import Console
 from rich.prompt import Prompt, IntPrompt
 from rich.panel import Panel
 from rich.table import Table
 import matplotlib.pyplot as plt
-
+from charts import appointments_chart
 class Person:
-    def init(self, person_id, name, phone) :
+    def __init__(self, person_id, name, phone) :
         self.person_id = person_id
         self.name = name
         self.phone = phone
 
 class Doctor(Person):
-    def init(self, person_id, name, phone, start_hour=9, end_hour=13) :
+    def __init__(self, person_id, name, phone, start_hour=9, end_hour=13) :
         super().__init__(person_id, name, phone)
         self.start_hour = start_hour
         self.end_hour = end_hour
@@ -36,7 +37,7 @@ class GeneralDoctor(Doctor):
         return 20
 
 class Specialist(Doctor):
-    def init(self, person_id, name, phone, specialty, start_hour=9, end_hour=13):
+    def __init__(self, person_id, name, phone, specialty, start_hour=9, end_hour=13):
         super().__init__(person_id, name, phone, start_hour, end_hour)
         self.specialty = specialty
 
@@ -44,12 +45,12 @@ class Specialist(Doctor):
         return 50
 
 class Patient(Person):
-    def init(self, person_id, name, phone):
+    def __init__(self, person_id, name, phone):
         super().__init__(person_id, name, phone)
         self.history = []
 
 class Appointment:
-    def init(self, appt_id, doctor_id, patient_id, date, time, fee):
+    def __init__(self, appt_id, doctor_id, patient_id, date, time, fee):
         self.appt_id = appt_id
         self.doctor_id = doctor_id
         self.patient_id = patient_id
@@ -69,7 +70,7 @@ class Appointment:
         self._fee = value
 
 class Clinic:
-    def init(self):
+    def __init__(self):
         self.doctors = []
         self.patients = []
         self.appointments = []
@@ -179,7 +180,9 @@ def load_data(clinic):
         pass
 
 console = Console()
-
+def showbanner():
+    console.print(Panel.fit("[bold cyan]𝕔𝕝𝕚𝕟𝕚𝕔[/bold cyan]\n[dim]Final Project - Grop -B- [/dim]",
+    border_style="cyan", box=box.DOUBLE, padding=(1, 6)))
 def show_menu():
     console.print("\n[bold yellow]---MENU---[/bold yellow]")
     console.print("1) Add doctor ")                               #افزودن پزشک عمومی یا متخصص(نوع،ساعت کار،تخصص)
@@ -200,7 +203,7 @@ def show_doctors_table(clinic):
     table.add_column("Specialty")
     table.add_column("Hours")
     table.add_column("Fee", style="green")
-    
+    box=box.ROUNDED
     for d in clinic.doctors:
         spec = getattr(d, 'specialty', '-')
         doc_type = "Specialist" if type(d).__name__ == "Specialist" else "General"
@@ -350,7 +353,9 @@ def main():
             show_patient_history(clinic, p_id)
 
         elif choice == "8":
-            show_chart(clinic)
+            chart_path = appointments_chart(clinic)
+            if chart_path:
+                console.print(f"[green]Chart saved to {chart_path}[/green]")
 
         elif choice == "9":
             save_data(clinic)
