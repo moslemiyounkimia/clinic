@@ -33,6 +33,23 @@ def show_table(title, columns, rows):
         table.add_row(*[str(cell) for cell in row]) # str() avoids a common rich error
         console.print(table)
     Console.print(table)
+
+def show_doctors_table(clinic):
+    table = Table(title="Doctors List", box=None)
+    table.add_column("ID", style="cyan")
+    table.add_column("Name", style="magenta")
+    table.add_column("Type")
+    table.add_column("Specialty")
+    table.add_column("Hours")
+    table.add_column("Fee", style="green")
+    box=box.ROUNDED
+    for d in clinic.doctors:
+        spec = getattr(d, 'specialty', '-')
+        doc_type = "Specialist" if type(d).__name__ == "Specialist" else "General"
+        hours = f"{d.start_hour:02d}:00-{d.end_hour:02d}:00"
+        table.add_row(d.person_id, d.name, doc_type, spec, hours, str(d.visit_fee()))
+    console.print(table)
+
     #منو برنامه (از صفحه 4)
 def show_menu():
     console.print("\n[bold yellow]---MENU---[/bold yellow]")
@@ -51,3 +68,47 @@ def get_text(prompt_text):                                          # با کم�
     return Prompt.ask(prompt_text)
 def get_int(prompt_text):
     return IntPrompt(prompt_text)
+
+def show_schedule(clinic, doctor_id, date):
+    doctor = next((d for d in clinic.doctors if d.person_id == doctor_id), None)
+    if not doctor:
+        console.print("[bold red]Doctor not found![/bold red]")
+        return
+    table = Table(title=f"Schedule: {doctor.name} - {date}", box=None)
+    table.add_column("Time", style="cyan")
+    table.add_column("Status")
+    table.add_column("Patient")
+    for slot in doctor.get_slots():
+        appt = next((a for a in clinic.appointments if a.doctor_id == doctor_id and a.date == date and a.time == slot and a.status == "active"), None)
+    if appt:
+        patient = next((p for p in clinic.patients if p.person_id == appt.patient_id), None)
+        table.add_row(slot, "[bold red]Booked[/bold red]", patient.name if patient else "Unknown")
+    else:
+        table.add_row(slot, "[bold green]Free[/bold green]", "-")
+    console.print(table)
+    
+def show_patient_history(clinic, patient_id):
+    patient = next((p for p in clinic.patients if p.person_id == patient_id), None)
+    if not patient:
+        console.print("[bold red] Patient not found! [/bold red]")
+        return
+        
+    table = Table(title=f"History: {patient.name}", box=None)
+    table.add_column("Date", style="cyan")
+    table.add_column("Time")
+    table.add_column("Doctor")
+    table.add_column("Status")
+    table.add_column("Fee", style="green")
+    
+    total = 0
+    for a in patient.history:
+        doctor = next((d for d in clinic.doctors if d.person_id == a.doctor_id), None)
+        doc_name = doctor.name if doctor else "Unknown"
+        status_color = "green" if a.status == "active" else "red"
+        table.add_row(a.date, a.time, doc_name, f"[{status_color}]{a.status}[/{status_color}]", str(a.fee))
+        if a.status == "active":
+            total += a.fee
+            
+    console.print(table)
+    console.print(f"[bold] cost to active visits: [green]{total}[/green][/bold]")
+    
