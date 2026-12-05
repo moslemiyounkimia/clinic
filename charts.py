@@ -10,7 +10,6 @@ CHART_FILE = DATA_DIR / "appointments_chart.png"
 
 def appointments_chart(clinic, show=True):
     """Bar chart: number of active appointments per doctor."""
-    data = clinic.active_appointments_per_doctor()
     if not clinic.doctors:
         print("No doctors have been registered yet - add a doctor first")
         return None
