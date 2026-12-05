@@ -10,7 +10,7 @@ console = Console()
 
 # ---- banner (replaces the old ASCII art) ----             # (7بنر برنامه (از جزوه صفحه 
 def showbanner():
-    console.print(Panel.fit("[bold cyan]CLINIC[/bold cyan]\n[dim]Final Project - Grop -B- [/dim]",
+    console.print(Panel.fit("[bold cyan]𝕔𝕝𝕚𝕟𝕚𝕔[/bold cyan]\n[dim]Final Project - Grop -B- [/dim]",
     border_style="cyan", box=box.DOUBLE, padding=(1, 6)))
 
 # ---- colored messages ----                  # چاپ پیام رنگی(از جزوه صفحه 7) 
